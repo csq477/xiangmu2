@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: counselor-qualify-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: counselor_qualify
+      MYSQL_USER: qualify
+      MYSQL_PASSWORD: qualify_secret
+    ports:
+      - "3306:3306"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - counselor_qualify_mysql:/var/lib/mysql
+
+volumes:
+  counselor_qualify_mysql:
